@@ -1,4 +1,3 @@
-"""Lab 2. Scanner, variant 16: scanning up to a delimiter.  Run: python lab2.py"""
 import re
 
 KEYWORDS = {'program': 1, 'var': 2, 'begin': 3, 'end.': 4, 'real': 5, 'for': 6, 'to': 7,
@@ -128,7 +127,7 @@ def main():
     from tkinter import ttk, filedialog
 
     root = tk.Tk()
-    root.title('Lab 2. Scanner (scanning up to a delimiter), variant 16')
+    root.title('Lab 2. Scanner')
     root.geometry('1100x650')
 
     left = tk.Frame(root)
