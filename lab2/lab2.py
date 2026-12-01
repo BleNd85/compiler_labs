@@ -98,26 +98,28 @@ def check(tokens, errors):
             errors.append((t[0], f'undeclared identifier «{t[1]}»'))
 
 
-SAMPLE_OK = """program t var a, s : real
+SAMPLE_OK = """program t var i, s : real
 begin
-read(a)
-s := a * 2.5
-if s > 1
-write(s)
-else
-write(a)
-endif
+    s := 0
+    for i = 1 to 2 step 1 do
+        if i > 1
+            goto e
+        else
+            s := s + i
+        endif
+    next
+    e: write(s)
 end.
 """
 
 SAMPLE_BAD = """program bad var x, y : real
 begin
-x := 3.4.5
-y := x + 12abc
-read(z)
-x := x @ 2
-x ! y
-Y := 1
+    x := 3.4.5
+    y := x + 12abc
+    read(z)
+    x := x @ 2
+    x ! y
+    Y := 1
 end.
 """
 
@@ -128,7 +130,7 @@ def main():
 
     root = tk.Tk()
     root.title('Lab 2. Scanner')
-    root.geometry('1100x650')
+    root.geometry('1200x600')
 
     left = tk.Frame(root)
     left.pack(side='left', fill='y', padx=6, pady=6)
@@ -144,7 +146,7 @@ def main():
         tree.heading(c, text=c)
         tree.column(c, width=w)
     tree.pack(fill='both', expand=True)
-    info = tk.Text(right, height=11, font=('Consolas', 10))
+    info = tk.Text(right, height=11, font=('Consolas', 11))
     info.pack(fill='x', pady=(6, 0))
 
     def run():
