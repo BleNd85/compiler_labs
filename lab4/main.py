@@ -96,7 +96,7 @@ def main():
             "end", "CON: " + ", ".join(f"{k}:{v}" for k, v in enumerate(con, 1)) + "\n"
         )
         if rpn:
-            info.insert("end", "\RPN: " + rpn + "\n")
+            info.insert("end", "\nRPN: " + rpn + "\n")
         if status:
             info.insert("end", "\n" + status + "\n")
             return
